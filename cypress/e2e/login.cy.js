@@ -1,20 +1,28 @@
+import LoginPage from '../pageObjects/LoginPage'
+
 describe('Login SauceDemo', () => {
 
   it('Deve realizar login com sucesso', () => {
 
-    cy.visit('https://www.saucedemo.com')
+    cy.fixture('users').then((dados) => {
 
-    cy.get('[data-test="username"]')
-      .type('standard_user')
+      LoginPage.acessarSite()
 
-    cy.get('[data-test="password"]')
-      .type('secret_sauce')
+      LoginPage.preencherUsuario(
+        dados.usuario_valido.username
+      )
 
-    cy.get('[data-test="login-button"]')
-      .click()
+      LoginPage.preencherSenha(
+        dados.usuario_valido.password
+      )
 
-    cy.url()
-      .should('include', '/inventory.html')
+      LoginPage.clicarLogin()
+
+      cy.url()
+        .should('include', '/inventory.html')
+
+    })
+
   })
 
 })

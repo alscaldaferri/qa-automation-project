@@ -21,5 +21,12 @@ Projeto desenvolvido para demonstração de conhecimentos em:
 ## Objetivo
 Demonstrar habilidades em automação de testes, validação funcional e utilização de IA para apoio na criação de cenários de teste.
 
+## Estrutura utilizada
+- Page Objects
+- Fixtures
+- Cypress
+- Automação E2E
+- IA aplicada a QA
+
 ## Autor
 Ana Luiza
